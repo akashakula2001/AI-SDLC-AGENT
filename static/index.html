@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>AI SDLC Studio</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Pipeline navigation">
+      <a class="brand" href="/" aria-label="AI SDLC Studio home">
+        <span class="brand-mark">S</span>
+        <span class="brand-copy">
+          <span class="brand-name">AI SDLC Studio</span>
+          <span class="brand-subtitle">FEATURE WORKSPACE</span>
+        </span>
+      </a>
+
+      <div class="sidebar-section-label">YOUR WORKFLOW</div>
+      <div class="workflow-label">
+        <span class="workflow-icon" aria-hidden="true">✦</span>
+        <span>Feature delivery</span>
+      </div>
+
+      <div class="sidebar-section-label stages-label">PIPELINE STAGES</div>
+      <nav class="steps" id="steps" aria-label="Pipeline stages">
+        <div class="step" data-stage="Requirements">
+          <span class="step-number">1</span><span>Requirements</span>
+        </div>
+        <div class="step" data-stage="Design">
+          <span class="step-number">2</span><span>Design</span>
+        </div>
+        <div class="step" data-stage="Development Plan">
+          <span class="step-number">3</span><span>Development plan</span>
+        </div>
+        <div class="step" data-stage="Generated Code">
+          <span class="step-number">4</span><span>Code generation</span>
+        </div>
+        <div class="step" data-stage="QA">
+          <span class="step-number">5</span><span>Quality assurance</span>
+        </div>
+        <div class="step" data-stage="Deployment">
+          <span class="step-number">6</span><span>Deployment</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-icon" aria-hidden="true">✓</span>
+        <div>
+          <strong>You stay in control</strong>
+          <p>Review each stage before the pipeline continues.</p>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="status-dot" aria-hidden="true"></span>
+        Local demo
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><strong>Feature delivery</strong></div>
+<div class="topbar-actions">
+  <div class="topbar-status" id="connectionStatus">
+    <span class="status-dot" aria-hidden="true"></span>
+    <span id="connectionStatusText">Checking GitHub sign-in…</span>
+  </div>
+
+  <a
+    class="auth-button"
+    id="githubLoginButton"
+    href="/auth/github/login"
+    hidden
+  >
+    Sign in with GitHub
+  </a>
+
+  <div class="github-account" id="githubAccount" hidden>
+    <img id="githubAvatar" src="" alt="">
+    <span id="githubUsername"></span>
+    <button class="signout-button" id="githubLogoutButton" type="button">
+      Sign out
+    </button>
+  </div>
+</div>      </header>
+
+      <div class="page-content">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> AI-ASSISTED DEVELOPMENT</div>
+            <h1>What are we building?</h1>
+            <p>Describe a feature and guide it through a human-reviewed delivery workflow.</p>
+          </div>
+          <div class="run-counter" aria-label="Six pipeline stages">
+            <span class="counter-number">06</span>
+            <span class="counter-label">REVIEW<br>STAGES</span>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <div class="primary-column">
+            <section class="panel request-panel">
+              <div class="panel-heading">
+                <div class="panel-icon" aria-hidden="true">✎</div>
+                <div>
+                  <h2>Feature request</h2>
+                  <p>Be clear about the outcome and any limits the agents should follow.</p>
+                </div>
+              </div>
+
+              <label for="requestInput">Describe the feature</label>
+              <textarea
+                id="requestInput"
+                placeholder="Example: Add an office-hours section to the contact page. Show Monday to Friday, 9 AM to 5 PM. Keep the current layout and do not add a form or backend."
+              ></textarea>
+
+              <div class="source-heading">
+                <div>
+                  <h3>Project context</h3>
+                  <p>Optional — provide the existing codebase for the agents to inspect.</p>
+                </div>
+                <span class="optional-pill">OPTIONAL</span>
+              </div>
+
+              <label class="field-label" for="zipInput">Upload a project ZIP</label>
+              <label class="upload-zone" for="zipInput">
+                <span class="upload-icon" aria-hidden="true">↑</span>
+                <span class="upload-copy">
+                  <strong id="fileName">Choose a ZIP file</strong>
+                  <span id="fileHint">Your project files will be scanned for context.</span>
+                </span>
+                <span class="upload-action">Browse</span>
+              </label>
+              <input id="zipInput" type="file" accept=".zip">
+
+              <div class="or-divider"><span>OR USE A REPOSITORY</span></div>
+
+
+            <label class="field-label" for="githubInput">
+              Choose a GitHub repository
+            </label>
+
+            <select id="githubInput" class="repo-input" disabled>
+              <option value="">Sign in to load your repositories</option>
+            </select>
+
+            <p class="field-help">
+              Only public repositories are currently available. Choose a repository or upload a ZIP, not both.
+            </p>
+
+              <div class="form-footer">
+                <span class="hint">You’ll review each output before the next stage starts.</span>
+                <button class="primary-button" id="startButton" type="button">
+                  Start pipeline <span aria-hidden="true">→</span>
+                </button>
+              </div>
+              <p class="status-line" id="statusText" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="panel review-panel" id="reviewPanel" hidden>
+              <div class="review-top">
+                <div class="panel-heading">
+                  <div class="panel-icon review-symbol" id="reviewIcon" aria-hidden="true">◎</div>
+                  <div>
+                    <div class="review-kicker">HUMAN REVIEW</div>
+                    <h2 id="stageTitle">Stage review</h2>
+                    <p id="reviewDescription">Review this output before continuing.</p>
+                  </div>
+                </div>
+                <span class="stage-badge" id="stageBadge">REVIEW</span>
+              </div>
+
+              <div class="review-content">
+                <div class="result-heading">
+                  <span class="result-label">STAGE OUTPUT</span>
+                  <span class="result-hint">Generated for this pipeline run</span>
+                </div>
+                <pre id="stageData"></pre>
+
+                <div class="feedback-block" id="feedbackBlock">
+                  <label for="feedbackInput">Revision feedback <span class="optional">Optional when approving</span></label>
+                  <small>Request changes and explain what the agent should update.</small>
+                  <textarea id="feedbackInput" placeholder="What should the agent change?"></textarea>
+                </div>
+
+                <div class="review-actions" id="reviewActions">
+                  <button class="secondary-button" id="rejectButton" type="button">Request changes</button>
+                  <button class="primary-button" id="approveButton" type="button">
+                    Approve and continue <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="context-column">
+            <section class="panel context-panel">
+              <div class="context-panel-heading">
+                <span class="context-mark" aria-hidden="true">✦</span>
+                <div>
+                  <h2>How it works</h2>
+                  <p>A guided path from idea to pull request.</p>
+                </div>
+              </div>
+
+              <ol class="how-list">
+                <li>
+                  <span class="how-number">01</span>
+                  <div><strong>Describe the outcome</strong><p>Share the feature goal and project context.</p></div>
+                </li>
+                <li>
+                  <span class="how-number">02</span>
+                  <div><strong>Review each handoff</strong><p>Check requirements, design, plan, code, and QA.</p></div>
+                </li>
+                <li>
+                  <span class="how-number">03</span>
+                  <div><strong>Deliver to GitHub</strong><p>Approved changes are prepared for a pull request.</p></div>
+                </li>
+              </ol>
+            </section>
+
+            <section class="panel safety-panel">
+              <div class="safety-icon" aria-hidden="true">⌁</div>
+              <div>
+                <h3>Human approval at every stage</h3>
+                <p>The workflow pauses so you can approve the result or request changes.</p>
+              </div>
+            </section>
+
+            <section class="pipeline-status panel">
+              <div class="pipeline-status-top">
+                <span class="mini-status-dot" aria-hidden="true"></span>
+                <strong>Run status</strong>
+              </div>
+              <p id="progressCaption">Ready when you are</p>
+            </section>
+          </aside>
+        </div>
+                <section class="panel rag-panel" aria-labelledby="ragTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Repository assistant</p>
+              <h2 id="ragTitle">Ask questions about your code</h2>
+            </div>
+          </div>
+
+          <p class="hint">
+            Select a GitHub repository above, then index it before asking questions.
+          </p>
+
+          <div class="rag-actions">
+            <button class="secondary-button" id="ragIndexButton" type="button">
+              Index selected repository
+            </button>
+            <button class="secondary-button" id="ragStatusButton" type="button">
+              Check index status
+            </button>
+          </div>
+
+          <p class="status-line" id="ragStatusText" role="status" aria-live="polite"></p>
+
+          <div
+            class="rag-messages"
+            id="ragMessages"
+            role="log"
+            aria-live="polite"
+            aria-label="Repository chat"
+          >
+            <p class="hint">Your questions and answers will appear here.</p>
+          </div>
+
+          <label class="field-label" for="ragQuestionInput">Your question</label>
+          <textarea
+            id="ragQuestionInput"
+            rows="3"
+            placeholder="For example: Where is user authentication handled?"
+          ></textarea>
+
+          <div class="rag-actions">
+            <button class="primary-button" id="ragAskButton" type="button">
+              Ask about this repository
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

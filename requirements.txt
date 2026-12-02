@@ -1,0 +1,15 @@
+
+google-genai
+python-dotenv
+python-docx
+langgraph
+langgraph-checkpoint-sqlite
+jinja2
+pyflakes
+fastmcp
+requests
+fastapi
+uvicorn
+python-multipart
+itsdangerous
+tree-sitter-language-pack
